@@ -1,0 +1,46 @@
+:root {
+  --bg-0: #07070d;
+  --bg-1: #12122099;
+  --panel: rgba(255, 255, 255, 0.04);
+  --panel-border: rgba(255, 255, 255, 0.09);
+  --text: #eef0f6;
+  --text-dim: #9aa0b4;
+  --red: #ff3b5c;
+  --green: #23d160;
+  --blue: #4d7dff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--text);
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Roboto", "Helvetica Neue",
+    Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(1200px 700px at 15% -10%, #1b1140 0%, transparent 55%),
+    radial-gradient(1000px 700px at 100% 0%, #06263a 0%, transparent 50%),
+    linear-gradient(160deg, #0a0a13 0%, #05050a 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button {
+  font-family: inherit;
+}
