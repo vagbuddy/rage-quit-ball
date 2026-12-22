@@ -1,0 +1,130 @@
+{
+  "appTitle": "RGB-Tronix",
+  "difficultyTitle": "Raskusaste",
+  "difficulty": {
+    "easy": "Lihtne",
+    "medium": "Keskmine",
+    "hard": "Raske",
+    "rgb": "RGB"
+  },
+  "metal": {
+    "bronze": "Pronks",
+    "silver": "Hõbe",
+    "gold": "Kuld",
+    "platinum": "Plaatina"
+  },
+  "score": "Skoor",
+  "bestScore": "Rekord",
+  "cleared": "Kustutatud",
+  "combo": "Kombo",
+  "comboBanner": "Kombo ×{{n}}",
+  "comboModal": {
+    "title": "Kombo",
+    "close": "Sulge",
+    "lastCombo": "Viimane",
+    "bestCombo": "Parim",
+    "combo2": "Kombo ×2",
+    "combo3": "Kombo ×3",
+    "lastMove": "Viimane käik",
+    "gained": "Punktid",
+    "lines": "Jooned",
+    "flowers": "Lilled",
+    "noMoves": "Käike veel pole."
+  },
+  "gamesPlayed": "Mänge",
+  "settingsOpen": "Seaded",
+  "restart": "Uus mäng (R)",
+  "hintLead": "Lohista komplekt lauale või vali see ja klõpsa paigutamiseks.",
+  "hintComboHex": "Kombo ×2: kaks joont või lill ja joon. Kolm gruppi — ×3.",
+  "hintComboRgb": "2 ringi kustutus annab kombo ×2, kolm või rohkem — ×3.",
+  "difficultyHint": {
+    "easy": "Kuusnurkne laud, ümmargused kuulid. Täida mis tahes värvi joon või kuusnurk — need kustuvad.",
+    "medium": "Nagu lihtsas, aga lill kustub ainult siis, kui kõik 7 kuuli on sama värvi.",
+    "hard": "Joon ja lill kustuvad ainult siis, kui kõik kuulid on sama värvi.",
+    "rgb": "Sega värve. Valge ring (R+G+B) kustub."
+  },
+  "legend": {
+    "lineAny": "Mis tahes värvi joon → kustutus",
+    "lineMono": "Ühe värvi joon → kustutus",
+    "flowerAny": "7 ringiga lill → kustutus",
+    "flowerMono": "Ühe värvi lill → kustutus",
+    "whiteClear": " → kustutus"
+  },
+  "restartConfirm": {
+    "title": "Alustada uuesti?",
+    "message": "Praegune mäng lähtestatakse.",
+    "confirm": "Uus mäng",
+    "cancel": "Tühista"
+  },
+  "difficultyConfirm": {
+    "title": "Muuta raskusastet?",
+    "message": "Praegune mäng lähtestatakse.",
+    "confirm": "Muuda",
+    "cancel": "Tühista"
+  },
+  "gameOver": "Mäng läbi",
+  "newRecord": "Uus rekord!",
+  "newRecordMessage": "Sa ületasid oma parima skoori.",
+  "noMoreMoves": "Rohkem käike pole.",
+  "points": "punkti",
+  "viewBoard": "Vaata lauda",
+  "backToResults": "Tagasi tulemuste juurde",
+  "playAgain": "Mängi uuesti",
+  "settings": {
+    "title": "Seaded",
+    "language": "Keel",
+    "close": "Sulge",
+    "sound": "Heli",
+    "vibration": "Vibratsioon",
+    "howToPlay": "Kuidas mängida",
+    "on": "Sees",
+    "off": "Väljas"
+  },
+  "bestScores": "Rekordid",
+  "achievements": {
+    "title": "Saavutused",
+    "unlocked": "Saavutus avatud",
+    "patterns": {
+      "first_clear": {
+        "title": "Esimene kustutus",
+        "descHex": "Kustuta joon või lill.",
+        "descRgb": "Kustuta valge ring: R+G+B."
+      },
+      "line_clear": {
+        "title": "Joon",
+        "descAny": "Kustuta täidetud joon mis tahes värviga.",
+        "descMono": "Kustuta ühe värvi joon."
+      },
+      "flower_clear": {
+        "title": "Lill",
+        "descAny": "Kustuta 7 ringiga lill.",
+        "descMono": "Kustuta ühe värvi lill."
+      },
+      "yellow": {
+        "title": "Kollane",
+        "desc": "Sega punane ja roheline."
+      },
+      "magenta": {
+        "title": "Magenta",
+        "desc": "Sega punane ja sinine."
+      },
+      "cyan": {
+        "title": "Tsüaan",
+        "desc": "Sega roheline ja sinine."
+      },
+      "all_secondaries": {
+        "title": "Kõik segud",
+        "desc": "Tee kollane, magenta ja tsüaan."
+      },
+      "clear_three": {
+        "title": "Kombo ×3",
+        "descHex": "Tee kombo ×3: kolm joone- või lillegruppi.",
+        "descRgb": "Kustuta ühe käiguga kolm valget ringi."
+      },
+      "board_clear": {
+        "title": "Puhas laud",
+        "desc": "Tühjenda kogu laud pärast käiku."
+      }
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "appTitle": "RGB-Tronix",
+  "difficultyTitle": "Difficulty",
+  "difficulty": {
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Hard",
+    "rgb": "RGB"
+  },
+  "metal": {
+    "bronze": "Bronze",
+    "silver": "Silver",
+    "gold": "Gold",
+    "platinum": "Platinum"
+  },
+  "score": "Score",
+  "bestScore": "Best",
+  "cleared": "Cleared",
+  "combo": "Combo",
+  "comboBanner": "Combo ×{{n}}",
+  "comboModal": {
+    "title": "Combo",
+    "close": "Close",
+    "lastCombo": "Last",
+    "bestCombo": "Best",
+    "combo2": "Combo ×2",
+    "combo3": "Combo ×3",
+    "lastMove": "Last move",
+    "gained": "Points",
+    "lines": "Lines",
+    "flowers": "Flowers",
+    "noMoves": "No moves yet."
+  },
+  "gamesPlayed": "Games",
+  "settingsOpen": "Settings",
+  "restart": "New game (R)",
+  "hintLead": "Drag a set onto the board, or pick it and click to place.",
+  "hintComboHex": "Combo ×2: two lines, or a flower and a line. Three groups — ×3.",
+  "hintComboRgb": "Clearing 2 circles gives combo ×2, three or more — ×3.",
+  "difficultyHint": {
+    "easy": "Hex board, round balls. Fill a line or a hex of any colour to clear them.",
+    "medium": "Same as Easy, but a flower clears only if all 7 balls share one colour.",
+    "hard": "A line or a flower clears only if every ball is the same colour.",
+    "rgb": "Mix colours. A white circle (R+G+B) clears."
+  },
+  "legend": {
+    "lineAny": "Line of any colour → clear",
+    "lineMono": "Line of one colour → clear",
+    "flowerAny": "Flower of 7 circles → clear",
+    "flowerMono": "Flower of one colour → clear",
+    "whiteClear": " → clear"
+  },
+  "restartConfirm": {
+    "title": "Start over?",
+    "message": "The current game will be reset.",
+    "confirm": "New game",
+    "cancel": "Cancel"
+  },
+  "difficultyConfirm": {
+    "title": "Change difficulty?",
+    "message": "The current game will be reset.",
+    "confirm": "Change",
+    "cancel": "Cancel"
+  },
+  "gameOver": "Game over",
+  "newRecord": "New record!",
+  "newRecordMessage": "You beat your best score.",
+  "noMoreMoves": "No more moves left.",
+  "points": "points",
+  "viewBoard": "View board",
+  "backToResults": "Back to results",
+  "playAgain": "Play again",
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "close": "Close",
+    "sound": "Sound",
+    "vibration": "Vibration",
+    "howToPlay": "How to play",
+    "on": "On",
+    "off": "Off"
+  },
+  "bestScores": "Best scores",
+  "achievements": {
+    "title": "Achievements",
+    "unlocked": "Achievement unlocked",
+    "patterns": {
+      "first_clear": {
+        "title": "First clear",
+        "descHex": "Clear a line or a flower.",
+        "descRgb": "Clear a white circle: R+G+B."
+      },
+      "line_clear": {
+        "title": "Line",
+        "descAny": "Clear a full line of any colour.",
+        "descMono": "Clear a line of one colour."
+      },
+      "flower_clear": {
+        "title": "Flower",
+        "descAny": "Clear a flower of 7 circles.",
+        "descMono": "Clear a flower of one colour."
+      },
+      "yellow": {
+        "title": "Yellow",
+        "desc": "Mix red and green."
+      },
+      "magenta": {
+        "title": "Magenta",
+        "desc": "Mix red and blue."
+      },
+      "cyan": {
+        "title": "Cyan",
+        "desc": "Mix green and blue."
+      },
+      "all_secondaries": {
+        "title": "All mixes",
+        "desc": "Make yellow, magenta, and cyan."
+      },
+      "clear_three": {
+        "title": "Combo ×3",
+        "descHex": "Make combo ×3: three line or flower groups.",
+        "descRgb": "Clear three white circles in one move."
+      },
+      "board_clear": {
+        "title": "Perfect clear",
+        "desc": "Clear the entire board after a move."
+      }
+    }
+  }
+}

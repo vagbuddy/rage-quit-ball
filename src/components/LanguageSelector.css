@@ -1,0 +1,54 @@
+.lang-selector {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.lang-selector__button {
+  min-width: 52px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--panel-border);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--text);
+  letter-spacing: 0.5px;
+}
+
+.lang-selector__button:hover,
+.lang-selector__button:focus {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.lang-selector__dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  background: #161622;
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  z-index: 20;
+  min-width: 64px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+}
+
+.lang-selector__option {
+  background: none;
+  border: none;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 10px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text);
+  border-radius: 8px;
+}
+
+.lang-selector__option:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
