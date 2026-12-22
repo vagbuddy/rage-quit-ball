@@ -50,6 +50,38 @@ export interface PlaceResult {
   cleared: SlotPos[];
 }
 
+export interface PreviewCell {
+  pos: SlotPos;
+  // Colour mask the slot would hold after this placement (WHITE if it clears).
+  resultMask: number;
+  willClear: boolean;
+}
+
+export interface PlacementPreview {
+  cells: PreviewCell[];
+}
+
+// Simulate a legal placement and report the mixed colour of every covered slot.
+// Returns null when the piece cannot be placed at this anchor.
+export function previewPlacement(
+  piece: Piece,
+  anchor: SlotPos,
+  board: Cell[][]
+): PlacementPreview | null {
+  if (!canPlace(piece, anchor, board)) return null;
+
+  const cells = targetCells(piece, anchor).map((pos) => {
+    const resultMask = board[pos.row][pos.col] | piece.color;
+    return {
+      pos,
+      resultMask,
+      willClear: resultMask === WHITE,
+    };
+  });
+
+  return { cells };
+}
+
 export function placePiece(
   piece: Piece,
   anchor: SlotPos,
