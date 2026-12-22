@@ -17,7 +17,8 @@
   background: var(--panel);
   border: 1.5px solid var(--panel-border);
   border-radius: 16px;
-  cursor: pointer;
+  cursor: grab;
+  touch-action: none;
   transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
 }
 .tray-slot:hover:not(.used) {
@@ -30,10 +31,31 @@
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.15), 0 10px 26px rgba(0, 0, 0, 0.4);
   transform: translateY(-2px);
 }
+.tray-slot.dragging {
+  opacity: 0.35;
+}
 .tray-slot.used {
   cursor: default;
   border-style: dashed;
   opacity: 0.5;
+}
+
+.drag-preview {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 99999;
+  opacity: 0.92;
+  will-change: transform;
+}
+
+body.is-dragging-piece {
+  cursor: grabbing;
+  user-select: none;
+}
+body.is-dragging-piece .tray-slot {
+  cursor: grabbing;
 }
 .used-mark {
   font-size: 26px;
@@ -56,4 +78,19 @@
   font-size: 11px;
   color: var(--text-dim);
   font-weight: 600;
+}
+
+@media (max-width: 420px) {
+  .tray {
+    flex-wrap: nowrap;
+    gap: 8px;
+    width: 100%;
+  }
+  .tray-slot {
+    width: calc((100% - 16px) / 3);
+    height: auto;
+    aspect-ratio: 1;
+    max-width: 96px;
+    padding: 6px;
+  }
 }
