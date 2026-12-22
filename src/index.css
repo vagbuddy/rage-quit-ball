@@ -8,6 +8,8 @@
   --red: #ff3b5c;
   --green: #23d160;
   --blue: #4d7dff;
+  --font-ui: "Manrope", "Segoe UI", sans-serif;
+  --font-display: "Tektur", "Manrope", sans-serif;
 }
 
 * {
@@ -23,8 +25,7 @@ body {
 body {
   min-height: 100vh;
   color: var(--text);
-  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Roboto", "Helvetica Neue",
-    Arial, sans-serif;
+  font-family: var(--font-ui);
   -webkit-font-smoothing: antialiased;
   background:
     radial-gradient(1200px 700px at 15% -10%, #1b1140 0%, transparent 55%),

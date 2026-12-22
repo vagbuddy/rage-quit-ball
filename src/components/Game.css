@@ -50,9 +50,10 @@
 
 .title {
   margin: 0;
+  font-family: var(--font-display);
   font-size: clamp(30px, 8vw, 46px);
-  font-weight: 800;
-  letter-spacing: 2px;
+  font-weight: 700;
+  letter-spacing: 1px;
   line-height: 1;
 }
 .title .c-r {
@@ -89,6 +90,7 @@
   border-radius: 12px;
 }
 .stat-value {
+  font-family: var(--font-display);
   font-size: 24px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -311,6 +313,7 @@
 
 .modal-num {
   display: block;
+  font-family: var(--font-display);
   font-size: 30px;
   font-weight: 700;
 }

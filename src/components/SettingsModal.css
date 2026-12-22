@@ -122,6 +122,7 @@
   border: 1px solid var(--panel-border);
 }
 .settings-best strong {
+  font-family: var(--font-display);
   font-size: 22px;
 }
 .settings-best span {
