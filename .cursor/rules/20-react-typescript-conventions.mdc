@@ -1,0 +1,14 @@
+---
+description: >-
+  React and TypeScript: functional components and hooks only, follow local CSS
+  convention, centralize exported shared types. Use when editing .ts / .tsx.
+globs: "**/*.ts*"
+alwaysApply: false
+---
+
+# React and TypeScript conventions
+
+- Use **function components** and **React Hooks** only; do not add new class components.
+- Match the repository's existing styling convention: this repo uses co-located plain **`.css`** files under `src/components/` and `src/index.css` (do not introduce Tailwind or CSS Modules ad hoc without a deliberate migration).
+- Export **shared domain and cross-feature types** from the central types entry (`src/game/types.ts`). Avoid scattering duplicate type definitions across feature or component files.
+- Keep TypeScript **strict** (`noUnusedLocals` and `noUnusedParameters` are enabled in `tsconfig.json`).

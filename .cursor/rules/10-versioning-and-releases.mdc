@@ -1,0 +1,25 @@
+---
+description: >-
+  Release versioning, Git tags, and SemVer: strict SemVer 2.0 without 'v' prefix
+  (e.g. 1.0.0, not v1.0.0). Maintain 1:1 parity across Git and package manifests.
+alwaysApply: true
+---
+
+# Versioning and releases
+
+## SemVer 2.0 without `v` prefix
+
+- Use **SemVer 2.0.0** (`MAJOR.MINOR.PATCH`, for example `1.0.0`, `1.0.2`).
+- **Do not use a `v` prefix** in Git tags, release names, or image tags (prefer `1.0.2` over `v1.0.2`).
+
+## Surface parity (Single Source of Truth)
+
+Keep 1:1 character-level identity across all layers so no runtime or CI/CD normalization (`replaceFirst('^v-?', '')`, `.lstrip('v')`) is necessary:
+
+- **Git tag:** `1.0.2`
+- **Application manifest:** `package.json` (`1.0.2`)
+- **Deployment & runtime env (if used):** `APP_VERSION=1.0.2`
+
+## Pre-releases and build metadata
+
+- Follow SemVer 2.0 directly for pre-release identifiers and metadata without extra prefixes: `1.0.0-rc.1`, `1.0.0-beta.2`.

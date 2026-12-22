@@ -1,0 +1,18 @@
+---
+description: >-
+  Before suggesting new dependencies, verify package.json and package-lock.json.
+  Inspect codebase connections and verify uncertain library APIs against official docs.
+alwaysApply: true
+---
+
+# Dependencies and established patterns
+
+## Dependencies
+
+- **Do not invent new libraries** or versions. Open and respect **`package.json`** and **`package-lock.json`** before adding or naming packages.
+- Prefer upgrades and additions that align with what the repo already uses (React 19, TypeScript, Vite, i18next).
+
+## Codebase inspection and documentation
+
+- **Trace cross-module connections:** Inspect relationships between `src/game/`, `src/components/`, and `src/locales/` before invasive edits.
+- **Documentation and web verification:** When library APIs, syntax, or recent framework versions are uncertain, verify with official documentation or search before writing code.

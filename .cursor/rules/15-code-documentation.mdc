@@ -1,0 +1,16 @@
+---
+description: >-
+  Documentation comments: English summaries, parameters, and returns using
+  idiomatic JSDoc/TSDoc form. Apply when writing or reviewing functions,
+  methods, and exported APIs.
+alwaysApply: true
+---
+
+# Code documentation
+
+- Use **JSDoc / TSDoc** for TypeScript and JavaScript. Match what the codebase already standardizes on when it differs from this default.
+- Write documentation text in **English**, consistent with **`.cursor/rules/00-user-locale.mdc`** for human-facing prose in code.
+- For **exported or public** APIs and for **non-trivial** functions and methods (non-obvious behavior, side effects, invariants, or error contracts), provide a **concise summary** plus **parameters** and **return value** (or **throws** / **errors**) when types alone do not make the contract obvious.
+- Prefer **not** duplicating types verbatim when the TypeScript type system already encodes them; focus on intent, edge cases, and failure modes.
+- **Trivial** one-line helpers whose names and signatures are fully self-explanatory may omit a long form; prefer documenting where a reader would otherwise guess wrong.
+- For inline comments explaining **why** rather than **what**, follow **`SLOP.md`**.
