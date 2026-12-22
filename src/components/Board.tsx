@@ -14,7 +14,9 @@ import { WHITE } from "../game/types";
 import { clientInsideRect, type BoardHandle } from "./boardHandle";
 import "./Board.css";
 
-/** Stable 0..1 from slot coords so a held hover does not reshuffle the film. */
+const LAVA_COLORS = ["#ff3b5c", "#23d160", "#4d7dff"] as const;
+
+/** Stable 0..1 from slot coords so a held hover does not reshuffle the blobs. */
 const slotUnit = (row: number, col: number, salt: number): number => {
   let h =
     Math.imul(row + 1, 374761393) ^
@@ -24,26 +26,42 @@ const slotUnit = (row: number, col: number, salt: number): number => {
   return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
 };
 
-/** Per-slot soap-film hue, spin, and wobble so neighbouring clears do not match. */
-const soapBubbleStyle = (row: number, col: number): React.CSSProperties => {
+/** Per-slot lava-lamp palette, blob sizes, and desynced drift. */
+const lavaLampStyle = (row: number, col: number): React.CSSProperties => {
   const u = (salt: number) => slotUnit(row, col, salt);
+  const colors = [...LAVA_COLORS];
+  for (let i = colors.length - 1; i > 0; i--) {
+    const j = Math.floor(u(20 + i) * (i + 1));
+    [colors[i], colors[j]] = [colors[j], colors[i]];
+  }
   return {
-    "--soap-hue": `${Math.floor(u(1) * 360)}deg`,
-    "--soap-hue-2": `${Math.floor(u(2) * 360)}deg`,
-    "--soap-spin": `${11 + u(3) * 5}s`,
-    "--soap-spin-2": `${13 + u(4) * 6}s`,
-    "--soap-delay": `${-u(5) * 12}s`,
-    "--soap-delay-2": `${-u(6) * 14}s`,
-    "--soap-wobble": `${3.8 + u(7) * 1.6}s`,
-    animationDelay: `${-u(8) * 0.9}s`,
+    "--lava-a-c": colors[0],
+    "--lava-b-c": colors[1],
+    "--lava-c-c": colors[2],
+    "--lava-a-s": `${64 + u(4) * 22}%`,
+    "--lava-b-s": `${46 + u(5) * 22}%`,
+    "--lava-c-s": `${34 + u(6) * 20}%`,
+    "--lava-a-x": `${-6 + u(7) * 22}%`,
+    "--lava-a-y": `${-4 + u(8) * 24}%`,
+    "--lava-b-x": `${22 + u(9) * 28}%`,
+    "--lava-b-y": `${18 + u(10) * 28}%`,
+    "--lava-c-x": `${8 + u(11) * 32}%`,
+    "--lava-c-y": `${28 + u(12) * 30}%`,
+    "--lava-a-dur": `${11 + u(13) * 5}s`,
+    "--lava-b-dur": `${12 + u(14) * 6}s`,
+    "--lava-c-dur": `${10 + u(15) * 6}s`,
+    "--lava-a-delay": `${-u(16) * 10}s`,
+    "--lava-b-delay": `${-u(17) * 12}s`,
+    "--lava-c-delay": `${-u(18) * 11}s`,
+    animationDelay: `${-u(19) * 0.9}s`,
   } as React.CSSProperties;
 };
 
-const SoapFilm = () => (
+const LavaBlobs = () => (
   <>
-    <span className="soap-film soap-film-a" />
-    <span className="soap-film soap-film-b" />
-    <span className="soap-rim" />
+    <span className="lava-blob lava-a" />
+    <span className="lava-blob lava-b" />
+    <span className="lava-blob lava-c" />
   </>
 );
 
@@ -219,12 +237,12 @@ export default function Board({
             p.row,
             p.col,
             {
-              ...soapBubbleStyle(p.row, p.col),
+              ...lavaLampStyle(p.row, p.col),
               pointerEvents: "none",
               zIndex: 5,
             },
             "ghost ghost-clear-rgb",
-            <SoapFilm />
+            <LavaBlobs />
           );
         }
 

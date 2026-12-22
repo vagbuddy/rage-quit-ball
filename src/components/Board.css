@@ -31,76 +31,57 @@
   animation: previewClear 0.9s ease-in-out infinite;
 }
 
-/* RGB mix-to-clear: thin-film soap bubble, unique per slot. */
+/* RGB mix-to-clear: per-slot lava blobs, not one shared spinning disc. */
 .ghost-clear-rgb {
   overflow: hidden;
   isolation: isolate;
-  border: 1.5px solid rgba(255, 255, 255, 0.62);
+  border: 2px solid rgba(255, 255, 255, 0.7);
   background:
-    radial-gradient(circle at 50% 46%, rgba(255, 255, 255, 0.1), rgba(170, 214, 255, 0.08) 48%, rgba(255, 255, 255, 0.16) 100%);
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--lava-a-c) 42%, #101018), #101018 78%);
   box-shadow:
-    0 0 12px rgba(170, 220, 255, 0.45),
-    0 0 22px rgba(180, 140, 255, 0.28),
-    inset 0 0 10px rgba(255, 255, 255, 0.18);
+    0 0 10px rgba(255, 80, 140, 0.85),
+    0 0 22px rgba(80, 220, 255, 0.7),
+    0 0 34px rgba(120, 90, 255, 0.45);
   animation: previewClear 0.9s ease-in-out infinite;
 }
 
-.soap-film,
-.soap-rim {
+.lava-blob {
   position: absolute;
   pointer-events: none;
-  border-radius: 50%;
-}
-
-.soap-film {
-  inset: -10%;
+  border-radius: 46% 54% 50% 50% / 52% 44% 56% 48%;
+  filter: blur(4px) saturate(1.55);
   mix-blend-mode: screen;
-  filter: saturate(1.45);
-  -webkit-mask: radial-gradient(circle, transparent 0 34%, #000 56%, #000 84%, transparent 100%);
-  mask: radial-gradient(circle, transparent 0 34%, #000 56%, #000 84%, transparent 100%);
+  opacity: 0.95;
 }
 
-.soap-film-a {
-  background: conic-gradient(
-    from var(--soap-hue),
-    rgba(255, 77, 109, 0.9),
-    rgba(255, 209, 102, 0.85),
-    rgba(61, 220, 151, 0.9),
-    rgba(77, 125, 255, 0.9),
-    rgba(199, 125, 255, 0.88),
-    rgba(255, 77, 109, 0.9)
-  );
-  animation:
-    soapFilmSpin var(--soap-spin) linear infinite,
-    soapWobble var(--soap-wobble) ease-in-out infinite;
-  animation-delay: var(--soap-delay), var(--soap-delay);
+.lava-a {
+  width: var(--lava-a-s);
+  height: var(--lava-a-s);
+  left: var(--lava-a-x);
+  top: var(--lava-a-y);
+  background: radial-gradient(circle at 40% 38%, var(--lava-a-c) 0%, var(--lava-a-c) 38%, transparent 72%);
+  animation: lavaDriftA var(--lava-a-dur) ease-in-out infinite;
+  animation-delay: var(--lava-a-delay);
 }
 
-.soap-film-b {
-  inset: 6%;
-  opacity: 0.72;
-  background: conic-gradient(
-    from var(--soap-hue-2),
-    rgba(77, 125, 255, 0.75),
-    rgba(255, 77, 109, 0.7),
-    rgba(255, 209, 102, 0.72),
-    rgba(61, 220, 151, 0.75),
-    rgba(77, 125, 255, 0.75)
-  );
-  -webkit-mask: radial-gradient(circle, transparent 0 28%, #000 50%, #000 78%, transparent 96%);
-  mask: radial-gradient(circle, transparent 0 28%, #000 50%, #000 78%, transparent 96%);
-  animation:
-    soapFilmSpinRev var(--soap-spin-2) linear infinite,
-    soapWobble var(--soap-wobble) ease-in-out infinite reverse;
-  animation-delay: var(--soap-delay-2), var(--soap-delay-2);
+.lava-b {
+  width: var(--lava-b-s);
+  height: var(--lava-b-s);
+  left: var(--lava-b-x);
+  top: var(--lava-b-y);
+  background: radial-gradient(circle at 55% 42%, var(--lava-b-c) 0%, var(--lava-b-c) 40%, transparent 74%);
+  animation: lavaDriftB var(--lava-b-dur) ease-in-out infinite;
+  animation-delay: var(--lava-b-delay);
 }
 
-.soap-rim {
-  inset: 0;
-  box-shadow:
-    inset 0 0 0 1.5px rgba(255, 255, 255, 0.55),
-    inset 0 0 12px rgba(255, 255, 255, 0.22);
-  background: radial-gradient(circle at 50% 50%, transparent 62%, rgba(255, 255, 255, 0.16) 82%, transparent 100%);
+.lava-c {
+  width: var(--lava-c-s);
+  height: var(--lava-c-s);
+  left: var(--lava-c-x);
+  top: var(--lava-c-y);
+  background: radial-gradient(circle at 48% 50%, var(--lava-c-c) 0%, var(--lava-c-c) 38%, transparent 72%);
+  animation: lavaDriftC var(--lava-c-dur) ease-in-out infinite;
+  animation-delay: var(--lava-c-delay);
 }
 
 @keyframes previewClear {
@@ -115,32 +96,58 @@
   }
 }
 
-@keyframes soapFilmSpin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes soapFilmSpinRev {
-  to {
-    transform: rotate(-360deg);
-  }
-}
-
-@keyframes soapWobble {
+@keyframes lavaDriftA {
   0%,
   100% {
-    border-radius: 50%;
+    transform: translate(-8%, 18%) scale(1);
+    border-radius: 48% 52% 44% 56% / 55% 42% 58% 45%;
   }
-  50% {
-    border-radius: 48% 52% 51% 49% / 51% 47% 53% 49%;
+  40% {
+    transform: translate(14%, -16%) scale(1.14);
+    border-radius: 58% 42% 54% 46% / 44% 58% 42% 56%;
+  }
+  70% {
+    transform: translate(-12%, -6%) scale(0.92);
+    border-radius: 42% 58% 50% 50% / 50% 46% 54% 50%;
+  }
+}
+
+@keyframes lavaDriftB {
+  0%,
+  100% {
+    transform: translate(10%, -14%) scale(1.05);
+    border-radius: 54% 46% 48% 52% / 46% 54% 46% 54%;
+  }
+  35% {
+    transform: translate(-16%, 8%) scale(0.9);
+    border-radius: 44% 56% 58% 42% / 58% 42% 52% 48%;
+  }
+  68% {
+    transform: translate(6%, 16%) scale(1.12);
+    border-radius: 50% 50% 42% 58% / 42% 56% 44% 58%;
+  }
+}
+
+@keyframes lavaDriftC {
+  0%,
+  100% {
+    transform: translate(4%, 12%) scale(0.96);
+    border-radius: 50% 50% 56% 44% / 48% 52% 46% 54%;
+  }
+  45% {
+    transform: translate(-10%, -18%) scale(1.16);
+    border-radius: 60% 40% 46% 54% / 54% 46% 58% 42%;
+  }
+  75% {
+    transform: translate(12%, 4%) scale(1.02);
+    border-radius: 46% 54% 52% 48% / 42% 58% 50% 50%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .ghost-clear,
   .ghost-clear-rgb,
-  .soap-film {
+  .lava-blob {
     animation: none;
   }
 }
